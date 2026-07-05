@@ -1,0 +1,41 @@
+import mongoose from 'mongoose';
+
+const favoriteCitySchema = new mongoose.Schema(
+  {
+    cityName: {
+      type: String,
+      required: true,
+      trim: true
+    },
+    country: {
+      type: String,
+      required: true,
+      trim: true
+    },
+    latitude: {
+      type: Number,
+      required: true
+    },
+    longitude: {
+      type: Number,
+      required: true
+    },
+    normalizedKey: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true
+    },
+    addedAt: {
+      type: Date,
+      default: Date.now
+    }
+  },
+  {
+    versionKey: false
+  }
+);
+
+const FavoriteCity = mongoose.model('FavoriteCity', favoriteCitySchema);
+
+export default FavoriteCity;
